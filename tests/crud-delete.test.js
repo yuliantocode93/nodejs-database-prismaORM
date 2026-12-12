@@ -9,8 +9,8 @@ describe("Prisma Client", () => {
     });
 
     expect(customer.id).toBe("1");
-    expect(customer.email).toBe("yulisaja@gmail.com");
-    expect(customer.name).toBe("Yuli saja");
+    expect(customer.email).toBe("kwonyulisaja@gmail.com");
+    expect(customer.name).toBe("Kwon Yuli saja");
     expect(customer.phone).toBe("08123456789");
   });
 });

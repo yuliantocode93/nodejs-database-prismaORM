@@ -10,11 +10,13 @@ datasource db {
 model categories {
   id   Int    @id @default(autoincrement())
   name String @db.VarChar(100)
+
+  @@map("categories")
 }
 
 model comments {
   id          Int       @id @default(autoincrement())
-  title       String    @db.VarChar(100)
+  title       String    @db.VarChar(200)
   description String?   @db.Text
   customer_id String    @db.VarChar(100)
   customers   customers @relation(fields: [customer_id], references: [id])
@@ -24,12 +26,12 @@ model comments {
 
 model customers {
   id       String     @id @db.VarChar(100)
-  name     String
-  email    String     @unique
-  phone    String     @unique
+  name     String     @db.VarChar(100)
+  email    String     @unique @db.VarChar(100)
+  phone    String     @unique @db.VarChar(100)
   comments comments[]
   likes    likes[]
-  wallet   Wallet?
+  wallet   wallet?
   products products[] @relation("loves")
 }
 
@@ -44,7 +46,7 @@ model likes {
 }
 
 model products {
-  id        String      @id
+  id        String      @id @db.VarChar(100)
   name      String      @db.VarChar(100)
   price     Int
   stock     Int         @db.SmallInt
@@ -53,20 +55,16 @@ model products {
   customers customers[] @relation("loves")
 }
 
-model Sample {
-  id               String  @id
-  name             String
+model sample {
+  id               String  @id @db.VarChar(100)
+  name             String  @db.VarChar(100)
   description      String? @db.Text
   full_description String? @db.Text
-
-  @@map("sample")
 }
 
-model Wallet {
+model wallet {
   id          String    @id @db.VarChar(100)
   balance     Int
   customer_id String    @unique @db.VarChar(100)
   customers   customers @relation(fields: [customer_id], references: [id])
-
-  @@map("wallet")
 }

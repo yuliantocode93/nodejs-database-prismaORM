@@ -2,19 +2,20 @@ import { prismaClient } from "../src/prisma-client";
 
 describe("Prisma Client", () => {
   it("should can create many records", async () => {
+    const suffix = Date.now().toString();
     const { count } = await prismaClient.customer.createMany({
       data: [
         {
-          id: "echo1",
-          email: "echo1@gmail.com",
-          phone: "0812321123",
-          name: "Echo1",
+          id: `anindya-${suffix}`,
+          email: `anindya.${suffix}@jkt48.com`,
+          phone: `0812${suffix}`,
+          name: "Anindya Ramadhani",
         },
         {
-          id: "echo2",
-          email: "echo2@gmail.com",
-          phone: "0812321123123",
-          name: "Echo2",
+          id: `aurhel-${suffix}`,
+          email: `aurhel.${suffix}@jkt48.com`,
+          phone: `0813${suffix}`,
+          name: "Aurhel Alana",
         },
       ],
     });

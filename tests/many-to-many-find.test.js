@@ -1,4 +1,4 @@
-const { PrismaClient } = require("@prisma/client");
+import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 describe("Prisma Client", function () {
@@ -6,7 +6,7 @@ describe("Prisma Client", function () {
     try {
       const customer = await prisma.customer.findUnique({
         where: {
-          id: "kwon1", // Assuming "id" is the field used for the customer identifier
+          id: "kwon yuli", // Assuming "id" is the field used for the customer identifier
         },
         include: {
           likes: {
@@ -31,7 +31,7 @@ describe("Prisma Client", function () {
             some: {
               product: {
                 name: {
-                  contains: "D",
+                  contains: "A",
                 },
               },
             },
@@ -55,16 +55,16 @@ describe("Prisma Client", function () {
   it("should create implicit relation", async () => {
     const customer = await prisma.customer.update({
       where: {
-        id: "kwon",
+        id: "kwon yuli",
       },
       data: {
         loves: {
           connect: [
             {
-              id: "P0004",
+              id: "P0001",
             },
             {
-              id: "P0009",
+              id: "P0002",
             },
           ],
         },
@@ -84,7 +84,7 @@ describe("Prisma Client", function () {
         loves: {
           some: {
             name: {
-              contains: "D",
+              contains: "A",
             },
           },
         },

@@ -6,7 +6,7 @@ describe("Prisma Client", function () {
     try {
       const comment = await prisma.comment.create({
         data: {
-          customer_id: "yuli",
+          customer_id: `freya-1797013059953`,
           title: "Insert Comment",
           description: "Description Comment",
         },

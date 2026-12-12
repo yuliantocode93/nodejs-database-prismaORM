@@ -1,4 +1,4 @@
-const { PrismaClient } = require("@prisma/client");
+import { PrismaClient } from "@prisma/client";
 
 describe("Prisma Client", function () {
   let prisma;
@@ -12,16 +12,18 @@ describe("Prisma Client", function () {
   });
 
   it("should can create one to one with relation", async () => {
+    const suffix = Date.now().toString();
+
     const customerWithWallet = await prisma.customer.create({
       data: {
-        id: "yulianto",
-        name: "yulianto",
-        email: "yulianto@gmail.com",
-        phone: "0855853917",
+        id: `freya-${suffix}`,
+        name: "Freya Jayawardana",
+        email: `freya.${suffix}@jkt48.com`,
+        phone: `0812${suffix}`,
         wallet: {
           create: {
-            id: "yulianto",
-            balance: 250000,
+            id: `freya-${suffix}`,
+            balance: 25000000,
           },
         },
       },

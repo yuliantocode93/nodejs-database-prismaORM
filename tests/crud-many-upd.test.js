@@ -2,12 +2,13 @@ import { prismaClient } from "../src/prisma-client";
 
 describe("Prisma Client", () => {
   it("should can update many records", async () => {
+    const suffix = Date.now().toString();
     const { count } = await prismaClient.customer.updateMany({
       data: {
-        email: "echo1lg2@gmail.com",
+        email: `Shani.${suffix}@jkt48.com`,
       },
       where: {
-        name: "echo1",
+        name: "Shani Alveria",
       },
     });
     expect(count).toBe(1);

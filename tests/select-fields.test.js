@@ -1,4 +1,4 @@
-const { PrismaClient } = require("@prisma/client");
+import { PrismaClient } from "@prisma/client";
 
 describe("Prisma Client", () => {
   let prisma;
@@ -12,12 +12,14 @@ describe("Prisma Client", () => {
   });
 
   it("should can create and select fields", async () => {
+    const suffix = Date.now().toString();
+    const id = `muthe${suffix}`;
     const customer = await prisma.customer.create({
       data: {
-        id: "yully",
-        email: "yully@gmail.com",
-        phone: "09888677665",
-        name: "yullyanto",
+        id,
+        email: `muthe.${suffix}@jkt48.com`,
+        phone: `0812${suffix}`,
+        name: "Mutiara Anggraini",
       },
       select: {
         id: true,
@@ -25,8 +27,8 @@ describe("Prisma Client", () => {
       },
     });
 
-    expect(customer.id).toBe("yully");
-    expect(customer.name).toBe("yullyanto");
+    expect(customer.id).toBe(id);
+    expect(customer.name).toBe("Mutiara Anggraini");
     expect(customer.email).toBeUndefined();
     expect(customer.phone).toBeUndefined();
   });

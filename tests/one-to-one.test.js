@@ -1,22 +1,12 @@
-const { PrismaClient } = require("@prisma/client");
+import { prismaClient } from "../src/prisma-client.js";
 
 describe("Prisma Client", function () {
-  let prisma;
-
-  beforeAll(() => {
-    prisma = new PrismaClient();
-  });
-
-  afterAll(async () => {
-    await prisma.$disconnect();
-  });
-
   it("should create a one-to-one relation", async () => {
-    const wallet = await prisma.wallet.create({
+    const wallet = await prismaClient.wallet.create({
       data: {
-        id: "echo1",
-        customer_id: "echo1",
-        balance: 1000000,
+        id: "fiony-1797000897720",
+        customer_id: "fiony-1797000897720",
+        balance: 10000000,
       },
       include: {
         customer: true,

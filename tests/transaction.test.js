@@ -2,53 +2,64 @@ import { prismaClient } from "../src/prisma-client";
 
 describe("Prisma Client", () => {
   it("should can execute sequential transaction", async () => {
-    const [kwon, yuli] = await prismaClient.$transaction([
+    const suffix = Date.now().toString();
+    const [freya, fiony, shani] = await prismaClient.$transaction([
       prismaClient.customer.create({
         data: {
-          id: "kwon",
-          email: "kwon@gmail.com",
-          name: "Kwon",
-          phone: "081234567",
+          id: `freya-${suffix}`,
+          email: `freya.${suffix}@jkt48.com`,
+          name: "Freya Jayawardana",
+          phone: `0812${suffix}`,
         },
       }),
       prismaClient.customer.create({
         data: {
-          id: "yuli",
-          email: "yuli@gmail.com",
-          name: "Yuli",
-          phone: "0812345678",
+          id: `fiony-${suffix}`,
+          email: `fiony.${suffix}@jkt48.com`,
+          name: "Fiony Alveria",
+          phone: `0813${suffix}`,
+        },
+      }),
+      prismaClient.customer.create({
+        data: {
+          id: `shani-${suffix}`,
+          email: `shani.${suffix}@jkt48.com`,
+          name: "Shani Alveria",
+          phone: `0816${suffix}`,
         },
       }),
     ]);
 
-    expect(kwon.name).toBe("Kwon");
-    expect(yuli.name).toBe("Yuli");
+    expect(freya.name).toBe("Freya Jayawardana");
+    expect(fiony.name).toBe("Fiony Alveria");
+    expect(shani.name).toBe("Shani Alveria");
   });
 
   // Interactive Transaction
   it("should can execute interactive transaction", async () => {
-    const [kwon, yuli] = await prismaClient.$transaction(async (prisma) => {
-      const kwon = await prisma.customer.create({
+    const suffix = Date.now().toString();
+    const [gita, gracia] = await prismaClient.$transaction(async (prisma) => {
+      const gita = await prisma.customer.create({
         data: {
-          id: "kwon1",
-          email: "kwon1@gmail.com",
-          name: "Kwon1",
-          phone: "0812345671",
+          id: `gita-${suffix}`,
+          email: `gita.${suffix}@jkt48.com`,
+          name: "Gita Sekar Andarini",
+          phone: `0814${suffix}`,
         },
       });
-      const yuli = await prisma.customer.create({
+      const gracia = await prisma.customer.create({
         data: {
-          id: "yuli1",
-          email: "yuli1@gmail.com",
-          name: "Yuli",
-          phone: "08123456781",
+          id: `gracia-${suffix}`,
+          email: `gracia.${suffix}@jkt48.com`,
+          name: "Shania Gracia",
+          phone: `0815${suffix}`,
         },
       });
 
-      return [kwon, yuli];
+      return [gita, gracia];
     });
 
-    expect(kwon.name).toBe("Kwon1");
-    expect(yuli.name).toBe("Yuli");
+    expect(gita.name).toBe("Gita Sekar Andarini");
+    expect(gracia.name).toBe("Shania Gracia");
   });
 });

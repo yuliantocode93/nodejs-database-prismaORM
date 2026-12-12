@@ -4,7 +4,7 @@ describe("Prisma Client", () => {
   it("should can delete many records", async () => {
     const { count } = await prismaClient.customer.deleteMany({
       where: {
-        name: "tidak ada id",
+        name: "no id",
       },
     });
 

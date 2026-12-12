@@ -1,15 +1,15 @@
-const { PrismaClient } = require("@prisma/client");
+import { PrismaClient } from "@prisma/client";
 
 describe("Prisma Client", () => {
-  it("should count customers with name 'Yuli'", async () => {
+  it("should count customers with name 'Shania Gracia'", async () => {
     const prisma = new PrismaClient();
 
     const total = await prisma.customer.count({
       where: {
-        name: "Yuli",
+        name: "Shania Gracia",
       },
     });
 
-    expect(total).toBe(2); // Assuming you expect the count to be 2
+    expect(total).toBe(1); // Assuming you expect the count to be 1
   });
 });

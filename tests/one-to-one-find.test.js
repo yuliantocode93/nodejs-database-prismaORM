@@ -14,7 +14,7 @@ describe("Prisma Client", function () {
   it("should can find one to one with relation", async () => {
     const customer = await prisma.customer.findUnique({
       where: {
-        id: "yulianto",
+        id: "freya-1797000897720",
       },
       include: {
         wallet: true,

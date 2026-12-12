@@ -1,0 +1,12 @@
+
+// Prisma Migrate commands to create migrations for the models defined in the schema.prisma file
+    npx prisma migrate dev --create-only --name create_all_model
+
+// Prisma Migrate command to create a migration for the sample model with an additional description field
+    npx prisma migrate dev --create-only --name add_description_to_sample_table
+
+// Prisma Migrate command to apply the migrations and update the database schema
+    npx prisma migrate dev
+
+// Prisma command to pull the database schema and generate the Prisma Client
+    npx prisma db pull

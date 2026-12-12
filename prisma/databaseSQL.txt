@@ -1,6 +1,6 @@
 #INPUT Data di Databases MySQL
 
-create database nodejs_database_part_1;
+create database nodejs_database_PZN;
 
 ////////////////////////////////////////////////////////////
 
@@ -89,11 +89,13 @@ create table comments(
     constraint comments_customer_id_fk foreign key (customer_id) references customers(id)
 ) engine innodb;
 
+///////////////////////////////////////////////////////////////////////
+
 insert into comments(customer_id, title, description)
-values  ("yuli", "comment 1", "sample comment 1"),
-        ("yuli", "comment 2", "sample comment 2"),
-        ("yulianto", "comment 1", "sample comment 1"),
-        ("yulianto", "comment 2", "sample comment 2");
+values  ("gita-1797000897984", "comment 1", "sample comment 1"),
+        ("gita-1797000897984", "comment 2", "sample comment 2"),
+        ("muthe1797004180281", "comment 1", "sample comment 1"),
+        ("muthe1797004180281", "comment 2", "sample comment 2");
 
 //////////////////////////////////////////////////////////////////////
 
@@ -120,6 +122,7 @@ create table _loves
 
 /////////////////////////////////////////////////////////////////////////////
 
+#First migration with Prisma Migrate
 create database nodejs_prisma;
 
 desc sample;

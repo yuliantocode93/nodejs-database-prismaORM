@@ -6,9 +6,8 @@ describe("Prisma Client", () => {
     await prismaClient.$disconnect();
   });
 
-  it("should be able to perform aggregate function with group by and having", async () => {
-    const result = await prismaClient.product.groupBy({
-      by: ["category"],
+  it("should be able to perform aggregate function", async () => {
+    const result = await prismaClient.product.aggregate({
       _min: {
         price: true,
         stock: true,
@@ -20,13 +19,6 @@ describe("Prisma Client", () => {
       _avg: {
         price: true,
         stock: true,
-      },
-      having: {
-        price: {
-          _avg: {
-            gt: 2000,
-          },
-        },
       },
     });
 

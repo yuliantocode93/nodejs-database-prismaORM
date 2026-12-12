@@ -6,10 +6,10 @@ describe("Prisma Client", function () {
     try {
       const customer = await prisma.customer.create({
         data: {
-          id: "Salam",
-          name: "Salam",
-          email: "salam@gmail.com",
-          phone: "08538439148",
+          id: "kwon yuli",
+          name: "kwon yuli",
+          email: "kwon.yuli@jkt48.com",
+          phone: "+628123456789",
           comments: {
             create: [
               {
